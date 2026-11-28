@@ -77,11 +77,13 @@ def render_page(page, tool, asset_prefix):
         slug != "coolcode-tool-template"
         and tool["source"].rstrip("/") == f"https://github.com/jsdyer/{slug}"
     )
-    reporting = {
+    site_markup = {
+        "{{COMMITMENTS}}": ('<p data-coolcode-commitments><small>No CoolCode account · No ads · '
+                            '<a href="/about/#our-commitments">How CoolCode works</a></small></p>'),
         "{{VISIT_COUNTER}}": '<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>',
         "{{ISSUE_LINK}}": f'<a href="https://coolcode.ca/report/?tool={slug}" referrerpolicy="no-referrer">Report an issue</a>',
     }
-    for placeholder, markup in reporting.items():
+    for placeholder, markup in site_markup.items():
         if placeholder not in page:
             raise ValueError(f"Missing template placeholder: {placeholder}")
         page = page.replace(placeholder, markup if on_coolcode else "")

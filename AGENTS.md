@@ -21,6 +21,14 @@
   Exercise the first visit and one useful interaction at a phone width.
 - Keep transformations separate from DOM code. Render untrusted input through
   textContent/value, not innerHTML. Never embed API secrets.
+- Keep the shared commitments line below the introductory description in each tool.
+  Link data-backed results to their sources and identify the inputs behind calculations.
+  Existing tool functionality stays available without a CoolCode account. Keep advertising
+  and sponsored placement out of results. Describe any external lookup where users start it.
+- For Jeffrey Dyer's commits, set both the author and committer email to
+  `911357+jsdyer@users.noreply.github.com`. Verify both fields before pushing.
+  Use a publishing route that preserves these identities. Automated refreshes can
+  continue using the GitHub Actions bot's noreply identity.
 - State which inputs leave the browser. Do not retain pasted text or uploads by
   default. Namespace preferences as `coolcode:<tool-id>:<key>`; paths share storage.
 - Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`,

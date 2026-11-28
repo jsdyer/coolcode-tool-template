@@ -46,6 +46,8 @@ class BuildTests(unittest.TestCase):
                 build(self.root)
                 page = (self.root / "dist/index.html").read_text()
                 self.assertEqual('/assets/tool-metrics.js' in page, enabled)
+                self.assertEqual('data-coolcode-commitments' in page, enabled)
+                self.assertEqual('href="/about/#our-commitments"' in page, enabled)
                 self.assertEqual(f'https://coolcode.ca/report/?tool={slug}' in page, enabled)
                 self.assertNotIn("{{", page)
 
@@ -68,6 +70,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn('rel="canonical" href="https://coolcode.ca/example/remove-duplicate-cities/"', page)
         self.assertIn('src="../app.mjs"', page)
         self.assertIn('data-tool-id="example"', page)
+        self.assertEqual(page.count('data-coolcode-commitments'), 1)
         self.assertIn('src="/assets/tool-metrics.js"', page)
         self.assertIn("Vancouver\nHalifax\nCharlottetown</textarea>", page)
 

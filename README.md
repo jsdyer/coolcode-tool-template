@@ -45,7 +45,9 @@ GitHub owner, but only projects owned by `jsdyer` inherit the CoolCode domain.
    calculator, a labelled editable example can show the inputs and their result together.
    If the tool needs the visitor’s own file or a live lookup, identify the input and what
    they will get before asking for it. Update the privacy explanation, source attribution
-   and README for the finished tool.
+   and README for the finished tool. Keep the commitments link near the introduction on
+   the main page and each common-use page. Publish source and date details beside
+   data-backed results. Label external lookups and explain which inputs they send.
 5. Test and preview:
 
 ```sh
