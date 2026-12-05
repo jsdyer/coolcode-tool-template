@@ -63,6 +63,25 @@ def main():
                 assert page.locator("#output").input_value() == "Surrey\nOttawa"
                 page.get_by_role("button", name="Restore example").click()
                 assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
+                for mode in ("light", "dark"):
+                    page.emulate_media(color_scheme=mode)
+                    for theme in ("forest", "clay", "orchid", "lagoon", "cobalt"):
+                        ratios = page.evaluate("""theme => {
+                          document.documentElement.dataset.theme = theme;
+                          function luminance(rgb) {
+                            const values = rgb.match(/[0-9]+/g).slice(0,3).map(n => n/255)
+                              .map(c => c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4);
+                            return .2126*values[0]+.7152*values[1]+.0722*values[2];
+                          }
+                          return [['body','body'],['#status','section'],['#input','#input'],['#sample','#sample']]
+                            .map(([fg,bg]) => {
+                              const a=luminance(getComputedStyle(document.querySelector(fg)).color);
+                              const b=luminance(getComputedStyle(document.querySelector(bg)).backgroundColor);
+                              return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+                            });
+                        }""", theme)
+                        assert min(ratios) >= 4.5, (theme, mode, ratios)
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, sample, clear, safe text and mobile layout")

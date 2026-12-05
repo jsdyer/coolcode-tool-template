@@ -32,8 +32,16 @@ their repository name. This lets you create the repo before configuring Pages.
 3. Set the identity, using a slug that matches the repository name:
 
 ```sh
-python3 scripts/init.py my-tool --title "My Tool" --description "Describe what this tool does."
+python3 scripts/init.py my-tool --title "My Tool" --description "Describe what this tool does." --theme clay
 ```
+
+Choose a starting palette that suits the subject and varies the look of neighbouring tools.
+`clay` uses warm terracotta, `orchid` uses lavender, `cobalt` pairs blue with gold,
+and `lagoon` pairs deep teal with coral. Clay, orchid and the original `forest` adapt to
+dark mode. Cobalt and lagoon stay dark. Omitting `--theme` preserves the current choice.
+You can also edit `data-theme` directly on the HTML element. Replace the example layout
+and customize the palette in `web/style.css`. Check populated results, labels, focus and
+print output. Give each chart a text equivalent and distinguish series beyond colour.
 
 Review the category, tags and icon in `tool.json`. `access: "browser"` tells the main
 catalogue that the tool works immediately without installation. `--owner` supports a different

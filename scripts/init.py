@@ -11,6 +11,8 @@ parser.add_argument("slug", help="Must match the new GitHub repository name")
 parser.add_argument("--title", required=True)
 parser.add_argument("--description", required=True)
 parser.add_argument("--search-title", help="Descriptive task phrase for the page title; omit the CoolCode suffix")
+parser.add_argument("--theme", choices=("forest", "cobalt", "clay", "orchid", "lagoon"),
+                    help="Optional starting palette. Omit to preserve the current design.")
 parser.add_argument("--owner", default="jsdyer")
 args = parser.parse_args()
 if not SLUG.fullmatch(args.slug) or args.slug == "coolcode-tool-template":
@@ -19,6 +21,13 @@ if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*", args.owner):
     parser.error("Invalid GitHub owner")
 if not args.title.strip() or not args.description.strip():
     parser.error("Title and description must be nonempty")
+if args.theme:
+    page = ROOT / "web/index.html"
+    html, count = re.subn(r'(<html\b[^>]*? data-theme=")[^"]*(")',
+                          lambda m: m[1] + args.theme + m[2], page.read_text(), count=1)
+    if not count:
+        parser.error("The starter data-theme attribute is missing. Keep your custom design or restore the attribute.")
+    page.write_text(html, encoding="utf-8")
 path = ROOT / "tool.json"
 tool = json.loads(path.read_text())
 tool.update(id=args.slug, title=args.title.strip(), description=args.description.strip(),

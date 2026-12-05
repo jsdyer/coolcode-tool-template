@@ -15,6 +15,11 @@
   installation. The hub renders its standard access label from this field.
 - Keep assets and imports relative so the app works at `/<repo>/`. Do not add a
   CNAME or claim the hub's domain. Link home to `https://coolcode.ca/`.
+- Give each tool a visual identity suited to the subject. Check nearby tools in the
+  catalogue and vary overused cream, white and pale grey layouts. Try a saturated
+  daytime background, a darker workspace or another fitting design. The optional
+  --theme presets are starting points. Adapt the layout, typography and chart colours
+  to the task. Check contrast, focus, selected states, mobile and print.
 - Design the first screen around the visitor’s task. Put a short action beside the working
   control. For a map or chart, identify the subject, units or legend and observation period
   where the visitor sees the data. Prefer a labelled, changeable example when it helps.
