@@ -66,3 +66,5 @@
   the application name on the page. Retain the build-time search metadata helper,
   choose an accurate app category, and derive any Dataset metadata from real inputs.
   Never substitute a build timestamp for a source edition or fabricate ratings.
+
+Keep the final navigation pass after all public subpage generators. Follow the navigation convention in README.md and preserve privacy exceptions.

@@ -100,6 +100,20 @@ refresh. Include the refresh command or exact GitHub workflow and input, followe
 by the publication step. A successful code build need not mean a new collection
 has been fetched. The starter itself has no external collection or refresh.
 
+## Navigation on public pages
+
+Every public page that can be opened directly should show the current tool
+home link and the CoolCode search box. This includes results, records, maps,
+guides and source notes. Keep ordinary HTML links usable without JavaScript.
+
+Run all page generators before `finish_navigation(stage)`. For initialized
+CoolCode projects this adds the finder alone where neither shared bundle
+already supplies it. It leaves visit counting unchanged. Redirects and HTML
+fragments are skipped. Mark isolated inputs, embed-only documents and
+standalone exports with `data-no-coolcode-layout` on the body and leave out
+shared scripts there. Shared navigation hides in frames and print. Verify
+one nested URL on the published site, including keyboard use and mobile width.
+
 ## Publish and register
 
 When the actual tool is ready, in the **new tool repository** set **Settings → Pages → Build and deployment →

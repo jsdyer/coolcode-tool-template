@@ -8,6 +8,7 @@ import shutil
 import tempfile
 from urllib.parse import urlsplit
 
+from navigation import finish_navigation
 from search_metadata import add_search_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,6 +66,12 @@ def read_common_pages(root):
     return entries
 
 
+def is_coolcode(tool):
+    slug = tool["id"]
+    return (slug != "coolcode-tool-template"
+            and tool["source"].rstrip("/") == f"https://github.com/jsdyer/{slug}")
+
+
 def render_page(page, tool, asset_prefix):
     page = page.replace("{{ASSET_PREFIX}}", asset_prefix)
     for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
@@ -73,10 +80,7 @@ def render_page(page, tool, asset_prefix):
             raise ValueError(f"Missing template placeholder: {placeholder}")
         page = page.replace(placeholder, escape(tool[key], quote=True))
     slug = tool["id"]
-    on_coolcode = (
-        slug != "coolcode-tool-template"
-        and tool["source"].rstrip("/") == f"https://github.com/jsdyer/{slug}"
-    )
+    on_coolcode = is_coolcode(tool)
     site_markup = {
         "{{COMMITMENTS}}": ('<p data-coolcode-commitments><small>No CoolCode account · No ads · '
                             '<a href="/about/#our-commitments">How CoolCode works</a></small></p>'),
@@ -124,6 +128,8 @@ def build(root=ROOT):
                           url=f'{tool["url"]}{entry["slug"]}/')
             body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
+        if is_coolcode(tool):
+            finish_navigation(stage)
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)

@@ -88,6 +88,31 @@ class BuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "collides"):
             build(self.root)
 
+    def test_navigation_on_nested_pages_is_independent_of_counting(self):
+        folder = self.root / "web" / "records"
+        folder.mkdir()
+        for name, markup in {
+            "index": "<HEAD>\n<title>Records</title></HEAD><body>One</body>",
+            "count": '<head><script src="/assets/page-views.js"></script></head>',
+            "layout": '<head><script src="/assets/tool-layout.js?v=2"></script></head>',
+            "finder": '<head><script src="/assets/tool-finder.js"></script></head>',
+            "isolated": "<head></head><body data-no-coolcode-layout></body>",
+            "redirect": '<head><meta http-equiv="refresh" content="0;url=../"></head>',
+            "fragment": "<p>Example</p>",
+        }.items():
+            (folder / (name + ".html")).write_text(markup)
+        build(self.root)
+        out = self.root / "dist" / "records"
+        self.assertNotIn("tool-finder.js", (out / "index.html").read_text())
+        self.edit(id="example", url="/example/", source="https://github.com/jsdyer/example")
+        build(self.root)
+        for path in out.glob("*.html"):
+            text = path.read_text()
+            self.assertEqual(text.count("tool-finder.js"), int(path.stem in {"index", "count", "finder"}))
+            self.assertNotIn("tool-metrics.js", text)
+        self.assertIn('referrerpolicy="no-referrer"', (out / "index.html").read_text())
+        self.assertNotIn("tool-finder.js", (out.parent / "index.html").read_text())
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)
